@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Property Defaults (Nebula Dark) ──────────── */
+:root {
+  --bg-base:        #0a0812;
+  --bg-surface:     #110f1e;
+  --bg-card:        #1a1730;
+  --bg-card-hover:  #201d3a;
+  --border:         #2d2850;
+  --border-bright:  #5b4fcf;
+  --accent-1:       #7c5cfc;
+  --accent-2:       #00d4ff;
+  --accent-3:       #bf5af2;
+  --glow-1:         rgba(124,92,252,0.35);
+  --glow-2:         rgba(0,212,255,0.25);
+  --text-primary:   #e8e3ff;
+  --text-secondary: #9b93c9;
+  --text-muted:     #5a5480;
+  --gradient-hero:  linear-gradient(135deg, #0a0812 0%, #130d2e 50%, #0d1a2e 100%);
+  --gradient-card:  linear-gradient(135deg, rgba(124,92,252,0.08) 0%, rgba(0,212,255,0.04) 100%);
+  --grid-color:     rgba(124,92,252,0.06);
+  --tier-1:         #ff4d6d;
+  --tier-2:         #ff9f43;
+  --tier-3:         #ffd166;
+  --success:        #06d6a0;
+  --warning:        #ff9f43;
+  --error:          #ff4d6d;
+
+  --nav-height: 60px;
+  --transition-speed: 200ms;
+}
+
+/* ── Base Reset ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Animated Grid Background ────────────────────────────── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: grid-drift 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes grid-drift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+
+/* ── Glassmorphism Card ───────────────────────────────────── */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  background: var(--gradient-card);
+  transition:
+    transform var(--transition-speed) ease,
+    box-shadow var(--transition-speed) ease,
+    border-color var(--transition-speed) ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-bright);
+  box-shadow: 0 8px 32px var(--glow-1), 0 0 0 1px var(--border-bright);
+}
+
+/* ── Glow Effects ─────────────────────────────────────────── */
+.glow-accent-1 { box-shadow: 0 0 20px var(--glow-1); }
+.glow-accent-2 { box-shadow: 0 0 20px var(--glow-2); }
+
+.text-glow {
+  text-shadow: 0 0 20px var(--glow-1);
+}
+
+/* ── Gradient Text ────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Animated Border Gradient ────────────────────────────── */
+.border-gradient {
+  position: relative;
+}
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-spin 4s linear infinite;
+}
+@keyframes border-spin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Shimmer Skeleton ─────────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-card) 0%,
+    var(--bg-card-hover) 50%,
+    var(--bg-card) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-1); }
+
+/* ── Utility Classes ──────────────────────────────────────── */
+.page-layout {
+  position: relative;
+  z-index: 1;
+  padding: var(--nav-height) 0 0;
+  min-height: 100vh;
+}
+
+.page-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 24px;
+}
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
